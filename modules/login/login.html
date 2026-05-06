@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Sistema Penitenciario</title>
+    <link rel="stylesheet" href="../../assets/css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+
+            <!-- Cabecera -->
+            <div style="text-align:center; margin-bottom:24px;">
+                <span class="login-icon">🏛️</span>
+                <h4>SGEP</h4>
+                <p>Sistema de Gestión Penitenciario</p>
+                <small>Bolivia 🇧🇴</small>
+            </div>
+
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="tabLogin" onclick="mostrarTab('login')">Iniciar Sesión</button>
+                <button class="tab-btn" id="tabRegister" onclick="mostrarTab('register')">Registrarse</button>
+            </div>
+
+            <!-- Mensaje de error/éxito -->
+            <div id="authError"   class="auth-alert auth-alert-error"></div>
+            <div id="authSuccess" class="auth-alert auth-alert-success"></div>
+
+            <!-- ===== FORMULARIO LOGIN ===== -->
+            <div id="formLogin">
+                <form id="loginForm" onsubmit="login(event)">
+                    <div class="form-group">
+                        <label for="username">Usuario</label>
+                        <input type="text" id="username" placeholder="Ingrese su usuario" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" placeholder="Ingrese su contraseña" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="login-button" id="loginBtn">Iniciar Sesión</button>
+                </form>
+
+                <div class="demo-users">
+                    <strong>Demo:</strong>
+                    Admin: <code>admin</code> / <code>1234</code>
+                    &nbsp;&nbsp;
+                    Personal: <code>personal</code> / <code>1234</code>
+                </div>
+            </div>
+
+            <!-- ===== FORMULARIO REGISTRO ===== -->
+            <div id="formRegister" style="display:none;">
+                <form id="registerForm" onsubmit="registrar(event)">
+                    <div class="form-group">
+                        <label for="regNombre">Nombre Completo</label>
+                        <input type="text" id="regNombre" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regUsername">Usuario</label>
+                        <input type="text" id="regUsername" placeholder="Nombre de usuario" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Contraseña</label>
+                        <input type="password" id="regPassword" placeholder="Mínimo 4 caracteres" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regRole">Rol</label>
+                        <select id="regRole" required>
+                            <option value="Personal">Personal Penitenciario</option>
+                            <option value="Admin">Administrador</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="login-button" id="registerBtn">Crear Cuenta</button>
+                </form>
+
+                <p class="register-note">
+                    El registro requiere que el servidor esté activo.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/login.js"></script>
+</body>
+</html>

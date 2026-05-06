@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Penitenciario</title>
+    <script src="assets/js/auth.js"></script>
+</head>
+<body>
+    <script>
+        // Redirigir basado en autenticación
+        if (auth.isAuthenticated()) {
+            window.location.href = 'modules/dashboard/dashboard.html';
+        } else {
+            window.location.href = 'modules/login/login.html';
+        }
+    </script>
+</body>
+</html>

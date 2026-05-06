@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema Penitenciario</title>
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+</head>
+<body>
+
+<div id="dashboardSection" class="dashboard">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h4>🏛️ SGEP</h4>
+            <small>Sistema Penitenciario — Bolivia</small>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a class="menu-link active" onclick="switchSection('dashboard', this)">📊 Dashboard</a></li>
+            <li><a class="menu-link" onclick="switchSection('internos', this)">👥 Internos</a></li>
+            <li><a class="menu-link" onclick="switchSection('celdas', this)">🏠 Celdas</a></li>
+            <li><a class="menu-link" onclick="switchSection('personal', this)">👨‍💼 Personal</a></li>
+            <li><a class="menu-link" onclick="switchSection('reportes', this)">📑 Reportes</a></li>
+            <li><a class="menu-link" onclick="switchSection('configuracion', this)">⚙️ Configuración</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">👤</div>
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-name" id="username-display">—</div>
+                    <div class="sidebar-user-role" id="userRole">—</div>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+        <div id="successMessage" class="success-message"></div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section active">
+            <h1 class="section-title">Dashboard</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Internos</div>
+                    <div class="stat-value" id="totalInternos">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Celdas Ocupadas</div>
+                    <div class="stat-value" id="celdasOcupadas">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Personal Activo</div>
+                    <div class="stat-value" id="personalActivo">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tasa de Ocupación</div>
+                    <div class="stat-value" id="tasaOcupacion">0%</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Internos Recientemente Ingresados</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cédula</th>
+                            <th>Fecha Ingreso</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="interntsRecentesTable">
+                        <tr><td colspan="4" style="text-align:center;color:#9ca3af;">Cargando datos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- INTERNOS -->
+        <div id="internos" class="section">
+            <h1 class="section-title">Gestión de Internos</h1>
+
+            <div class="card">
+                <h3>Registrar Nuevo Interno</h3>
+                <form id="internoForm">
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label>Nombre Completo</label>
+                            <input type="text" id="internoNombre" placeholder="Ej. Juan Pérez" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label>Cédula de Identidad</label>
+                            <input type="text" id="internoCedula" placeholder="Ej. 12345678" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label>Fecha de Ingreso</label>
+                            <input type="date" id="internoFechaIngreso" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label>Delito</label>
+                            <input type="text" id="internoDelito" placeholder="Ej. Robo" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label>Años de Condena</label>
+                            <input type="number" id="internoPena" placeholder="Ej. 5" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label>Asignar a Celda</label>
+                            <select id="internoCelda" required>
+                                <option value="">Seleccionar celda...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label>Estado</label>
+                            <select id="internoEstado" required>
+                                <option value="activo">Activo</option>
+                                <option value="enfermo">Enfermo</option>
+                                <option value="castigo">Castigo</option>
+                            </select>
+                        </div>
+                        <div class="form-group-full">
+                            <label>Observaciones</label>
+                            <textarea id="internoObservaciones" placeholder="Notas adicionales..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar Interno</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Listado de Internos</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cédula</th>
+                            <th>Delito</th>
+                            <th>Celda</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="internosTable">
+                        <tr><td colspan="6" style="text-align:center;color:#9ca3af;">No hay internos registrados</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- CELDAS -->
+        <div id="celdas" class="section">
+            <h1 class="section-title">Gestión de Celdas</h1>
+
+            <div class="card">
+                <h3>Registrar Nueva Celda</h3>
+                <form id="celdaForm">
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label>Número de Celda</label>
+                            <input type="text" id="celdaNumero" placeholder="Ej. A-101" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label>Capacidad</label>
+                            <input type="number" id="celdaCapacidad" placeholder="Ej. 4" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label>Bloque</label>
+                            <select id="celdaBloque" required>
+                                <option value="">Seleccionar bloque...</option>
+                                <option value="A">Bloque A — Preventivos</option>
+                                <option value="B">Bloque B — Sentenciados</option>
+                                <option value="C">Bloque C — Especiales</option>
+                                <option value="D">Bloque D — Máxima Seguridad</option>
+                            </select>
+                        </div>
+                        <div class="form-group-full">
+                            <label>Condición</label>
+                            <select id="celdaCondicion" required>
+                                <option value="buena">Buena</option>
+                                <option value="regular">Regular</option>
+                                <option value="mala">Mala</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Crear Celda</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Celdas Registradas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Número</th>
+                            <th>Bloque</th>
+                            <th>Capacidad</th>
+                            <th>Ocupadas</th>
+                            <th>Condición</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="celdasTable">
+                        <tr><td colspan="6" style="text-align:center;color:#9ca3af;">No hay celdas registradas</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PERSONAL -->
+        <div id="personal" class="section">
+            <h1 class="section-title">Gestión de Personal</h1>
+
+            <div class="card">
+                <h3>Registrar Personal</h3>
+                <form id="personalForm">
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label>Nombre Completo</label>
+                            <input type="text" id="personalNombre" placeholder="Ej. Carlos López" required>
+                        </div>
+                        <div class="form-group-full">
+                            <label>Cédula</label>
+                            <input type="text" id="personalCedula" placeholder="Ej. 1234567" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label>Cargo</label>
+                            <select id="personalCargo" required>
+                                <option value="">Seleccionar cargo...</option>
+                                <option value="director">Director</option>
+                                <option value="guardia">Guardia</option>
+                                <option value="medico">Médico</option>
+                                <option value="psicologo">Psicólogo</option>
+                                <option value="trabajador_social">Trabajador Social</option>
+                            </select>
+                        </div>
+                        <div class="form-group-full">
+                            <label>Email</label>
+                            <input type="email" id="personalEmail" placeholder="Ej. carlos@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-full">
+                            <label>Teléfono</label>
+                            <input type="tel" id="personalTelefono" placeholder="Ej. 71234567" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar Personal</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Personal Registrado</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cargo</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="personalTable">
+                        <tr><td colspan="5" style="text-align:center;color:#9ca3af;">No hay personal registrado</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- REPORTES -->
+        <div id="reportes" class="section">
+            <h1 class="section-title">Reportes</h1>
+
+            <div class="card">
+                <h3>Generar Reportes</h3>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <button class="btn btn-primary" onclick="generarReporteInternos()">📊 Reporte de Internos</button>
+                    <button class="btn btn-primary" onclick="generarReporteCeldas()">📊 Reporte de Celdas</button>
+                    <button class="btn btn-primary" onclick="generarReportePersonal()">📊 Reporte de Personal</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Estadísticas del Sistema</h3>
+                <table>
+                    <tr><td style="font-weight:600;color:#374151;">Total de Internos:</td><td id="reporteTotalInternos">0</td></tr>
+                    <tr><td style="font-weight:600;color:#374151;">Total de Celdas:</td><td id="reporteTotalCeldas">0</td></tr>
+                    <tr><td style="font-weight:600;color:#374151;">Total de Personal:</td><td id="reporteTotalPersonal">0</td></tr>
+                    <tr><td style="font-weight:600;color:#374151;">Tasa de Ocupación:</td><td id="reporteTasaOcupacion">0%</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- CONFIGURACIÓN -->
+        <div id="configuracion" class="section">
+            <h1 class="section-title">Configuración</h1>
+
+            <div class="card">
+                <h3>Información del Sistema</h3>
+                <table style="margin-top:0;">
+                    <tr><td style="font-weight:600;color:#374151;">Sistema:</td><td>SGEP — Sistema de Gestión Penitenciario</td></tr>
+                    <tr><td style="font-weight:600;color:#374151;">Versión:</td><td>1.0.0</td></tr>
+                    <tr><td style="font-weight:600;color:#374151;">País:</td><td>Bolivia 🇧🇴</td></tr>
+                    <tr><td style="font-weight:600;color:#374151;">Almacenamiento:</td><td>LocalStorage / MySQL</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Acciones</h3>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <button class="btn btn-secondary" onclick="exportarDatos()">📥 Exportar Datos</button>
+                    <button class="btn btn-danger" onclick="limpiarDatos()">🗑️ Limpiar Datos</button>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /main-content -->
+</div><!-- /dashboardSection -->
+
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

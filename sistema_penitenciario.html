@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Penitenciario - Bolivia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* LOGIN STYLES */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #1e3c72;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.4);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .demo-users {
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .demo-users p {
+            margin-bottom: 8px;
+        }
+
+        /* DASHBOARD STYLES */
+        .dashboard {
+            display: none;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h2 {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+            position: fixed;
+            left: 0;
+            top: 60px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a:hover {
+            background: #f0f4f8;
+            color: #1e3c72;
+        }
+
+        .sidebar-menu a.active {
+            background: #e3f2fd;
+            color: #1e3c72;
+            border-left: 4px solid #1e3c72;
+            padding-left: 16px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #1e3c72;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group-full {
+            margin-bottom: 20px;
+        }
+
+        .form-group-full label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group-full input,
+        .form-group-full select,
+        .form-group-full textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group-full textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f4f8;
+            color: #1e3c72;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e3f2fd;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff5252;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #f5f7fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-primary {
+            background: #e3f2fd;
+            color: #1e3c72;
+        }
+
+        .badge-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-danger {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .badge-warning {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #1e3c72;
+            margin: 0;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 24px;
+            font-weight: 300;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN SECTION -->
+    <div id="loginSection" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🔐 SGEP</h1>
+                <p>Sistema de Gestión Penitenciario</p>
+                <small style="color: #999;">Bolivia</small>
+            </div>
+            <form id="loginForm" onsubmit="login(event)">
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" placeholder="Ingrese usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Ingrese contraseña" required>
+                </div>
+                <button type="submit" class="login-button">Iniciar Sesión</button>
+            </form>
+            <div class="demo-users">
+                <p><strong>Usuarios de demostración:</strong></p>
+                <p>👮 Admin: usuario: <code>admin</code> | contraseña: <code>1234</code></p>
+                <p>👤 Personal: usuario: <code>personal</code> | contraseña: <code>1234</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboardSection" class="dashboard">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <h2>📋 SGEP - Bolivia</h2>
+            <div class="user-info">
+                <span class="user-badge" id="userRole">Admin</span>
+                <span id="username-display">Admin</span>
+                <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </nav>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a class="menu-link active" onclick="switchSection('dashboard')">📊 Dashboard</a></li>
+                <li><a class="menu-link" onclick="switchSection('internos')">👥 Internos</a></li>
+                <li><a class="menu-link" onclick="switchSection('celdas')">🏠 Celdas</a></li>
+                <li><a class="menu-link" onclick="switchSection('personal')">👨‍💼 Personal</a></li>
+                <li><a class="menu-link" onclick="switchSection('reportes')">📑 Reportes</a></li>
+                <li><a class="menu-link" onclick="switchSection('configuracion')">⚙️ Configuración</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+            <!-- DASHBOARD SECTION -->
+            <div id="dashboard" class="section active">
+                <h1 class="section-title">Dashboard</h1>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total de Internos</div>
+                        <div class="stat-value" id="totalInternos">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Celdas Ocupadas</div>
+                        <div class="stat-value" id="celdasOcupadas">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Personal Activo</div>
+                        <div class="stat-value" id="personalActivo">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Tasa de Ocupación</div>
+                        <div class="stat-value" id="tasaOcupacion">0%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 15px;">Internos Recientemente Ingresados</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Cédula</th>
+                                <th>Fecha Ingreso</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="interntsRecentesTable">
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: #999;">Cargando datos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- INTERNOS SECTION -->
+            <div id="internos" class="section">
+                <h1 class="section-title">Gestión de Internos</h1>
+
+                <div id="successMessage" class="success-message"></div>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 20px;">Nuevo Interno</h3>
+                    <form id="internoForm">
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="internoNombre">Nombre Completo</label>
+                                <input type="text" id="internoNombre" placeholder="Ej. Juan Pérez" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="internoCedula">Cédula de Identidad</label>
+                                <input type="text" id="internoCedula" placeholder="Ej. 1234567890123" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="internoFechaIngreso">Fecha de Ingreso</label>
+                                <input type="date" id="internoFechaIngreso" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="internoDelito">Delito</label>
+                                <input type="text" id="internoDelito" placeholder="Ej. Robo" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="internoPena">Años de Condena</label>
+                                <input type="number" id="internoPena" placeholder="Ej. 5" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="internoCelda">Asignar a Celda</label>
+                                <select id="internoCelda" required>
+                                    <option value="">Seleccionar celda...</option>
+                                </select>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="internoEstado">Estado</label>
+                                <select id="internoEstado" required>
+                                    <option value="activo">Activo</option>
+                                    <option value="enfermo">Enfermo</option>
+                                    <option value="castigo">Castigo</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group-full">
+                            <label for="internoObservaciones">Observaciones</label>
+                            <textarea id="internoObservaciones" placeholder="Notas adicionales..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrar Interno</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 15px;">Listado de Internos</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Cédula</th>
+                                <th>Delito</th>
+                                <th>Celda</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="internosTable">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: #999;">No hay internos registrados</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CELDAS SECTION -->
+            <div id="celdas" class="section">
+                <h1 class="section-title">Gestión de Celdas</h1>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 20px;">Registrar Nueva Celda</h3>
+                    <form id="celdaForm">
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="celdaNumero">Número de Celda</label>
+                                <input type="text" id="celdaNumero" placeholder="Ej. A-101" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="celdaCapacidad">Capacidad</label>
+                                <input type="number" id="celdaCapacidad" placeholder="Ej. 4" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="celdaBloque">Bloque</label>
+                                <select id="celdaBloque" required>
+                                    <option value="">Seleccionar bloque...</option>
+                                    <option value="A">Bloque A - Preventivos</option>
+                                    <option value="B">Bloque B - Sentenciados</option>
+                                    <option value="C">Bloque C - Especiales</option>
+                                    <option value="D">Bloque D - Máxima Seguridad</option>
+                                </select>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="celdaCondicion">Condición</label>
+                                <select id="celdaCondicion" required>
+                                    <option value="buena">Buena</option>
+                                    <option value="regular">Regular</option>
+                                    <option value="mala">Mala</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Crear Celda</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 15px;">Celdas Disponibles</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número</th>
+                                <th>Bloque</th>
+                                <th>Capacidad</th>
+                                <th>Ocupadas</th>
+                                <th>Condición</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="celdasTable">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: #999;">No hay celdas registradas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PERSONAL SECTION -->
+            <div id="personal" class="section">
+                <h1 class="section-title">Gestión de Personal</h1>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 20px;">Registrar Personal</h3>
+                    <form id="personalForm">
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="personalNombre">Nombre Completo</label>
+                                <input type="text" id="personalNombre" placeholder="Ej. Carlos López" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="personalCedula">Cédula</label>
+                                <input type="text" id="personalCedula" placeholder="Ej. 1234567890" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="personalCargo">Cargo</label>
+                                <select id="personalCargo" required>
+                                    <option value="">Seleccionar cargo...</option>
+                                    <option value="director">Director</option>
+                                    <option value="guardia">Guardia</option>
+                                    <option value="medico">Médico</option>
+                                    <option value="psicólogo">Psicólogo</option>
+                                    <option value="trabajador_social">Trabajador Social</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group-full">
+                                <label for="personalEmail">Email</label>
+                                <input type="email" id="personalEmail" placeholder="Ej. carlos@example.com" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="personalTelefono">Teléfono</label>
+                                <input type="tel" id="personalTelefono" placeholder="Ej. 7123456" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrar Personal</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 15px;">Personal Registrado</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Cargo</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="personalTable">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #999;">No hay personal registrado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- REPORTES SECTION -->
+            <div id="reportes" class="section">
+                <h1 class="section-title">Reportes</h1>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 20px;">Generar Reportes</h3>
+                    <div class="form-row">
+                        <button class="btn btn-primary" onclick="generarReporteInternos()">📊 Reporte de Internos</button>
+                        <button class="btn btn-primary" onclick="generarReporteCeldas()">📊 Reporte de Celdas</button>
+                        <button class="btn btn-primary" onclick="generarReportePersonal()">📊 Reporte de Personal</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 15px;">Estadísticas del Sistema</h3>
+                    <table>
+                        <tr>
+                            <td style="font-weight: 600;">Total de Internos:</td>
+                            <td id="reporteTotalInternos">0</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Total de Celdas:</td>
+                            <td id="reporteTotalCeldas">0</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Total de Personal:</td>
+                            <td id="reporteTotalPersonal">0</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Tasa Ocupación:</td>
+                            <td id="reporteTasaOcupacion">0%</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CONFIGURACION SECTION -->
+            <div id="configuracion" class="section">
+                <h1 class="section-title">Configuración</h1>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 20px;">Información del Sistema</h3>
+                    <table style="margin-top: 0;">
+                        <tr>
+                            <td style="font-weight: 600;">Sistema:</td>
+                            <td>SGEP - Sistema de Gestión Penitenciario</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Versión:</td>
+                            <td>1.0.0 (Prototipo)</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">País:</td>
+                            <td>Bolivia 🇧🇴</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Tipo de Base de Datos:</td>
+                            <td>LocalStorage (Demostración)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #1e3c72; margin-bottom: 20px;">Acciones</h3>
+                    <button class="btn btn-secondary" onclick="exportarDatos()">📥 Exportar Datos</button>
+                    <button class="btn btn-danger" onclick="limpiarDatos()">🗑️ Limpiar Datos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos simulados en memoria
+        let sistemas = {
+            internos: [],
+            celdas: [],
+            personal: [],
+            usuarioActual: null
+        };
+
+        // Usuarios para login
+        const usuarios = {
+            'admin': { password: '1234', role: 'Admin', nombre: 'Administrador' },
+            'personal': { password: '1234', role: 'Personal', nombre: 'Personal Penitenciario' }
+        };
+
+        // Funciones de LOGIN
+        function login(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (usuarios[username] && usuarios[username].password === password) {
+                sistemas.usuarioActual = {
+                    usuario: username,
+                    role: usuarios[username].role,
+                    nombre: usuarios[username].nombre
+                };
+
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('dashboardSection').style.display = 'block';
+                document.getElementById('username-display').textContent = usuarios[username].nombre;
+                document.getElementById('userRole').textContent = usuarios[username].role;
+
+                actualizarDashboard();
+            } else {
+                alert('Usuario o contraseña incorrectos');
+                document.getElementById('loginForm').reset();
+            }
+        }
+
+        function logout() {
+            sistemas.usuarioActual = null;
+            document.getElementById('dashboardSection').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+        }
+
+        // Funciones de NAVEGACIÓN
+        function switchSection(sectionName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionName).classList.add('active');
+
+            document.querySelectorAll('.menu-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (sectionName === 'dashboard') actualizarDashboard();
+            if (sectionName === 'internos') actualizarTablaInternos();
+            if (sectionName === 'celdas') actualizarTablaCeldas();
+            if (sectionName === 'personal') actualizarTablaPersonal();
+            if (sectionName === 'reportes') actualizarReportes();
+        }
+
+        // INTERNOS
+        document.getElementById('internoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nuevo = {
+                id: Date.now(),
+                nombre: document.getElementById('internoNombre').value,
+                cedula: document.getElementById('internoCedula').value,
+                fechaIngreso: document.getElementById('internoFechaIngreso').value,
+                delito: document.getElementById('internoDelito').value,
+                pena: document.getElementById('internoPena').value,
+                celda: document.getElementById('internoCelda').value,
+                estado: document.getElementById('internoEstado').value,
+                observaciones: document.getElementById('internoObservaciones').value
+            };
+
+            sistemas.internos.push(nuevo);
+            this.reset();
+            mostrarMensajeExito('Interno registrado exitosamente');
+            actualizarTablaInternos();
+            actualizarDashboard();
+        });
+
+        function actualizarTablaInternos() {
+            const tbody = document.getElementById('internosTable');
+            if (sistemas.internos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">No hay internos registrados</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = sistemas.internos.map(interno => `
+                <tr>
+                    <td>${interno.nombre}</td>
+                    <td>${interno.cedula}</td>
+                    <td>${interno.delito}</td>
+                    <td>${interno.celda}</td>
+                    <td><span class="badge badge-${interno.estado === 'activo' ? 'success' : 'warning'}">${interno.estado}</span></td>
+                    <td>
+                        <button class="btn btn-secondary" style="font-size: 12px;" onclick="eliminarInterno(${interno.id})">Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function eliminarInterno(id) {
+            sistemas.internos = sistemas.internos.filter(i => i.id !== id);
+            actualizarTablaInternos();
+            actualizarDashboard();
+        }
+
+        // CELDAS
+        document.getElementById('celdaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nueva = {
+                id: Date.now(),
+                numero: document.getElementById('celdaNumero').value,
+                capacidad: parseInt(document.getElementById('celdaCapacidad').value),
+                bloque: document.getElementById('celdaBloque').value,
+                condicion: document.getElementById('celdaCondicion').value,
+                ocupadas: 0
+            };
+
+            sistemas.celdas.push(nueva);
+            this.reset();
+            mostrarMensajeExito('Celda registrada exitosamente');
+            actualizarTablaCeldas();
+            actualizarSelectCeldas();
+            actualizarDashboard();
+        });
+
+        function actualizarTablaCeldas() {
+            const tbody = document.getElementById('celdasTable');
+            if (sistemas.celdas.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">No hay celdas registradas</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = sistemas.celdas.map(celda => {
+                const internoPorCelda = sistemas.internos.filter(i => i.celda === celda.numero).length;
+                return `
+                    <tr>
+                        <td>${celda.numero}</td>
+                        <td>${celda.bloque}</td>
+                        <td>${celda.capacidad}</td>
+                        <td>${internoPorCelda}</td>
+                        <td><span class="badge badge-${celda.condicion === 'buena' ? 'success' : celda.condicion === 'regular' ? 'warning' : 'danger'}">${celda.condicion}</span></td>
+                        <td><span class="badge badge-${internoPorCelda >= celda.capacidad ? 'danger' : 'primary'}">${internoPorCelda < celda.capacidad ? 'Disponible' : 'Llena'}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function actualizarSelectCeldas() {
+            const select = document.getElementById('internoCelda');
+            select.innerHTML = '<option value="">Seleccionar celda...</option>';
+            sistemas.celdas.forEach(celda => {
+                const internoPorCelda = sistemas.internos.filter(i => i.celda === celda.numero).length;
+                if (internoPorCelda < celda.capacidad) {
+                    const option = document.createElement('option');
+                    option.value = celda.numero;
+                    option.textContent = `${celda.numero} (${celda.capacidad - internoPorCelda} disponibles)`;
+                    select.appendChild(option);
+                }
+            });
+        }
+
+        // PERSONAL
+        document.getElementById('personalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nuevo = {
+                id: Date.now(),
+                nombre: document.getElementById('personalNombre').value,
+                cedula: document.getElementById('personalCedula').value,
+                cargo: document.getElementById('personalCargo').value,
+                email: document.getElementById('personalEmail').value,
+                telefono: document.getElementById('personalTelefono').value,
+                estado: 'Activo'
+            };
+
+            sistemas.personal.push(nuevo);
+            this.reset();
+            mostrarMensajeExito('Personal registrado exitosamente');
+            actualizarTablaPersonal();
+            actualizarDashboard();
+        });
+
+        function actualizarTablaPersonal() {
+            const tbody = document.getElementById('personalTable');
+            if (sistemas.personal.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">No hay personal registrado</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = sistemas.personal.map(p => `
+                <tr>
+                    <td>${p.nombre}</td>
+                    <td>${p.cargo}</td>
+                    <td>${p.email}</td>
+                    <td>${p.telefono}</td>
+                    <td><span class="badge badge-success">${p.estado}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // DASHBOARD
+        function actualizarDashboard() {
+            const totalInternos = sistemas.internos.length;
+            const totalCeldas = sistemas.celdas.length;
+            const totalCapacidad = sistemas.celdas.reduce((sum, c) => sum + c.capacidad, 0);
+            const tasaOcupacion = totalCapacidad > 0 ? Math.round((totalInternos / totalCapacidad) * 100) : 0;
+
+            document.getElementById('totalInternos').textContent = totalInternos;
+            document.getElementById('celdasOcupadas').textContent = totalInternos;
+            document.getElementById('personalActivo').textContent = sistemas.personal.length;
+            document.getElementById('tasaOcupacion').textContent = tasaOcupacion + '%';
+
+            const recientes = sistemas.internos.slice(-3).reverse();
+            const tbody = document.getElementById('interntsRecentesTable');
+            if (recientes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #999;">No hay internos registrados</td></tr>';
+            } else {
+                tbody.innerHTML = recientes.map(i => `
+                    <tr>
+                        <td>${i.nombre}</td>
+                        <td>${i.cedula}</td>
+                        <td>${i.fechaIngreso}</td>
+                        <td><span class="badge badge-${i.estado === 'activo' ? 'success' : 'warning'}">${i.estado}</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // REPORTES
+        function actualizarReportes() {
+            const totalInternos = sistemas.internos.length;
+            const totalCeldas = sistemas.celdas.length;
+            const totalPersonal = sistemas.personal.length;
+            const totalCapacidad = sistemas.celdas.reduce((sum, c) => sum + c.capacidad, 0);
+            const tasaOcupacion = totalCapacidad > 0 ? Math.round((totalInternos / totalCapacidad) * 100) : 0;
+
+            document.getElementById('reporteTotalInternos').textContent = totalInternos;
+            document.getElementById('reporteTotalCeldas').textContent = totalCeldas;
+            document.getElementById('reporteTotalPersonal').textContent = totalPersonal;
+            document.getElementById('reporteTasaOcupacion').textContent = tasaOcupacion + '%';
+        }
+
+        function generarReporteInternos() {
+            let contenido = 'REPORTE DE INTERNOS\n';
+            contenido += '==================\n\n';
+            sistemas.internos.forEach(i => {
+                contenido += `Nombre: ${i.nombre}\nCédula: ${i.cedula}\nDelito: ${i.delito}\nPena: ${i.pena} años\nEstado: ${i.estado}\n\n`;
+            });
+            descargarReporte('Reporte_Internos.txt', contenido);
+        }
+
+        function generarReporteCeldas() {
+            let contenido = 'REPORTE DE CELDAS\n';
+            contenido += '=================\n\n';
+            sistemas.celdas.forEach(c => {
+                contenido += `Número: ${c.numero}\nBloque: ${c.bloque}\nCapacidad: ${c.capacidad}\nCondición: ${c.condicion}\n\n`;
+            });
+            descargarReporte('Reporte_Celdas.txt', contenido);
+        }
+
+        function generarReportePersonal() {
+            let contenido = 'REPORTE DE PERSONAL\n';
+            contenido += '===================\n\n';
+            sistemas.personal.forEach(p => {
+                contenido += `Nombre: ${p.nombre}\nCargo: ${p.cargo}\nEmail: ${p.email}\nTeléfono: ${p.telefono}\n\n`;
+            });
+            descargarReporte('Reporte_Personal.txt', contenido);
+        }
+
+        function descargarReporte(nombre, contenido) {
+            const elemento = document.createElement('a');
+            elemento.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(contenido));
+            elemento.setAttribute('download', nombre);
+            elemento.style.display = 'none';
+            document.body.appendChild(elemento);
+            elemento.click();
+            document.body.removeChild(elemento);
+        }
+
+        // UTILIDADES
+        function mostrarMensajeExito(mensaje) {
+            const div = document.getElementById('successMessage');
+            div.textContent = mensaje;
+            div.classList.add('show');
+            setTimeout(() => div.classList.remove('show'), 3000);
+        }
+
+        function exportarDatos() {
+            const datos = JSON.stringify(sistemas, null, 2);
+            const elemento = document.createElement('a');
+            elemento.setAttribute('href', 'data:application/json;charset=utf-8,' + encodeURIComponent(datos));
+            elemento.setAttribute('download', 'SGEP_datos.json');
+            elemento.style.display = 'none';
+            document.body.appendChild(elemento);
+            elemento.click();
+            document.body.removeChild(elemento);
+            alert('Datos exportados exitosamente');
+        }
+
+        function limpiarDatos() {
+            if (confirm('¿Está seguro que desea limpiar todos los datos? Esta acción no se puede deshacer.')) {
+                sistemas.internos = [];
+                sistemas.celdas = [];
+                sistemas.personal = [];
+                alert('Datos eliminados');
+                actualizarDashboard();
+            }
+        }
+
+        // Inicializar
+        document.getElementById('internoFechaIngreso').valueAsDate = new Date();
+        setInterval(actualizarDashboard, 5000);
+    </script>
+</body>
+</html>
