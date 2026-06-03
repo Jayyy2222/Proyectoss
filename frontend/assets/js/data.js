@@ -22,11 +22,13 @@ class DataManager {
         if (this.useAPI) {
             try {
                 const data = await auth.apiCall(`/${type}`);
-                return data || [];
+                if (Array.isArray(data)) return data;
+                // API devolvió error en vez de array
+                console.warn(`API /${type} devolvió:`, data);
             } catch (error) {
                 console.error(`Error obteniendo ${type} de API:`, error);
-                // Fall back to localStorage
             }
+            return [];
         }
 
         // Usar localStorage
